@@ -1,0 +1,14 @@
+{
+  "name": "promptwars-scam-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "worker:dev": "npx wrangler@latest dev",
+    "worker:deploy": "npx wrangler@latest deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
