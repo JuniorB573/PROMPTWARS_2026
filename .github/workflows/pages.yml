@@ -22,7 +22,7 @@ jobs:
       - name: Prepare static site files
         run: |
           mkdir dist
-          cp index.html api-config.js dist/
+          cp index.html api-config.js service-worker.js ScamSathi-share.svg dist/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
