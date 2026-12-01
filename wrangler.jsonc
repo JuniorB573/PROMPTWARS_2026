@@ -1,10 +1,10 @@
 {
-  "name": "promptwars-scam-sathi-api",
+  "name": "simulateur-arnaque",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "vars": {
     "GEMINI_MODEL": "gemini-3.5-flash-lite",
-    "ALLOWED_ORIGINS": "https://REPLACE_WITH_GITHUB_USERNAME.github.io"
+    "ALLOWED_ORIGINS": "https://juniorb573.github.io"
   },
   "secrets": {
     "required": ["GEMINI_API_KEY"]

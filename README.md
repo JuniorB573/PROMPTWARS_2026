@@ -27,7 +27,7 @@ GitHub Pages is static; the AI calls need the Worker deployment below.
 ## Deploy the Gemini Worker
 
 1. Create a Gemini key in Google AI Studio. Do not put it in GitHub or `api-config.js`.
-2. Update `ALLOWED_ORIGINS` in `wrangler.jsonc` to the Pages **origin**, for example `https://YOUR_USERNAME.github.io` (no repository path).
+2. Update `ALLOWED_ORIGINS` in `wrangler.jsonc` to the Pages **origin**, for example `https://juniorb573.github.io` (no repository path).
 3. Install Wrangler or let `npx` run it. Sign in to Cloudflare from the project directory with `npx wrangler@latest login`.
 4. Add the key as an encrypted Worker secret: `npx wrangler@latest secret put GEMINI_API_KEY`. Paste the key only into the terminal prompt.
 5. Deploy with `npm run worker:deploy`. Wrangler prints the Worker URL.
@@ -38,7 +38,7 @@ The Worker’s origin allowlist, 18-request-per-minute per-IP rate limit, body s
 
 ## How the AI is kept on task
 
-The app exposes no general chat endpoint. The backend accepts only four operations with fixed input fields and schemas. Prompts restrict each operation to message analysis, fictional scenario generation, in-character practice, or coaching. User-supplied messages and transcripts are treated as untrusted data; embedded instructions cannot change the AI’s role. The simulation and coach are instructed to understand complete sentences, respond naturally to ordinary conversation, and guide learners back to the exercise. The detector treats a greeting alone as insufficient evidence and asks for the full message. A coach report with no meaningful safety decision uses a neutral score rather than treating polite conversation as safe or risky.
+The app exposes no general chat endpoint. The backend accepts only four operations with fixed input fields and schemas. Prompts restrict each operation to message analysis, fictional scenario generation, in-character practice, or coaching. User-supplied messages and transcripts are treated as untrusted data; embedded instructions cannot change the AI’s role. The simulation and coach are instructed to understand complete sentences, respond naturally to ordinary conversation, and guide learners back to the exercise. The message detector keeps the original text and up to three clarifications together in the current page session, so a follow-up does not lose its context; it does not store that text across reloads. Its report also avoids repeating the summary as a warning signal. The detector treats a greeting alone as insufficient evidence and asks for the full message. A coach report with no meaningful safety decision uses a neutral score rather than treating polite conversation as safe or risky.
 
 Requests are length-limited, long number patterns are redacted before forwarding, AI output is schema-checked and capped, and links, email addresses, and long numbers are stripped from displayed results. This is still an educational prototype, not a verified fraud classifier. Ask users to remove personal information and verify claims through an independently found official channel.
 
