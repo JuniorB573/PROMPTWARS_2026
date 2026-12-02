@@ -12,7 +12,7 @@ import {
   formatAnalyzeResponse,
   formatScenarioResponse,
   formatEvaluateResponse
-} from '../lib/guardrails.mjs';
+} from '../worker.js';
 
 test('redactInput masks PAN, UPI/emails, links, and 9+ digit numbers while preserving amounts and helplines', () => {
   const input = 'PAN ABCDE1234F, UPI user+1@okicici, link https://evil.example/kyc, phone +91 98765 43210, amount 50000, helpline 1930, date 2026-12-02';

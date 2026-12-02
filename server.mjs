@@ -14,7 +14,7 @@ import {
   buildReplyRequest,
   buildEvaluateRequest,
   formatEvaluateResponse
-} from './lib/guardrails.mjs';
+} from './worker.js';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
