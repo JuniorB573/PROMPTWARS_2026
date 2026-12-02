@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
+    "test": "node --test",
     "worker:dev": "npx wrangler@latest dev",
     "worker:deploy": "npx wrangler@latest deploy"
   },

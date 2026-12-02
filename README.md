@@ -48,11 +48,13 @@ The interface, detector, generated scenarios, and feedback support English, Hind
 
 ## Project files
 
-- `index.html` — responsive interface and client logic.
+- `index.html` — responsive interface, quick test examples, prompt guardrails summary, and client logic.
 - `api-config.js` — public Worker URL setting; never put secrets here.
+- `lib/guardrails.mjs` — shared input validation, PII redaction, prompt builders, and response formatters.
 - `server.mjs` — local Node backend.
 - `worker.js` — Cloudflare backend for GitHub Pages.
-- `service-worker.js` — caches the public page shell for offline reading; never caches API responses.
+- `service-worker.js` — caches the public page shell with network-first updates; never caches API responses.
+- `test/guardrails.test.mjs` — unit tests for redaction, turn validation, and prompt formatting (`npm test`).
 - `ScamSathi-share.svg` — link-preview graphic.
 - `wrangler.jsonc` — Worker model, CORS, secret requirement, and rate-limit binding.
 - `.github/workflows/pages.yml` — publishes the static front end.
