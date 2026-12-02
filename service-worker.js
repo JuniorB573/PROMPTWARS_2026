@@ -1,4 +1,4 @@
-const CACHE = 'scamsathi-shell-v3';
+const CACHE = 'scamsathi-shell-v4';
 const CORE = ['./', './index.html', './api-config.js', './ScamSathi-share.svg'];
 
 self.addEventListener('install', event => {
