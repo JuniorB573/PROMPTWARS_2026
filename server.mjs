@@ -40,7 +40,7 @@ const PORT = Number(process.env.PORT || 3000);
 const API_KEY = process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY;
 const API_URL = (process.env.OPENAI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai').replace(/\/$/, '');
 const MODEL = process.env.GEMINI_MODEL || process.env.OPENAI_MODEL || 'gemini-3.5-flash-lite';
-const MAX_BODY = 24_000;
+const MAX_BODY = 12_000_000;
 const WINDOW_MS = 60_000;
 const RATE_LIMIT = 24;
 const hits = new Map();
@@ -104,6 +104,24 @@ async function callAI(messages, jsonMode = false) {
   return content.trim();
 }
 
+async function callAIWithMedia(messages, attachments) {
+  if (!API_KEY) throw new HttpError(503, 'ai_not_configured');
+  const model = encodeURIComponent(MODEL);
+  const text = messages.map(message => `${message.role.toUpperCase()}: ${message.content}`).join('\n\n');
+  const parts = [{ text }, ...attachments.map(item => ({ inlineData: { mimeType: item.mimeType, data: item.data } }))];
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST',
+    headers: { 'x-goog-api-key': API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 1100, responseMimeType: 'application/json' } }),
+    signal: AbortSignal.timeout(35_000)
+  });
+  if (!response.ok) { console.error('Gemini multimodal request failed with status', response.status); throw new HttpError(502, 'ai_provider_error'); }
+  const data = await response.json();
+  const content = data?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
+  if (!content) throw new HttpError(502, 'empty_ai_response');
+  return content;
+}
+
 async function route(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (req.method === 'GET' && url.pathname === '/api/status') {
@@ -148,8 +166,9 @@ async function route(req, res) {
   const body = await readBody(req);
 
   if (url.pathname === '/api/analyze') {
-    const { language, clarifications, messages } = buildAnalyzeRequest(body);
-    const result = parseObject(await callAI(messages, true));
+    const { language, clarifications, messages, attachments } = buildAnalyzeRequest(body);
+    const output = attachments.length ? await callAIWithMedia(messages, attachments) : await callAI(messages, true);
+    const result = parseObject(output);
     return json(res, 200, formatAnalyzeResponse(result, language, clarifications));
   }
 
