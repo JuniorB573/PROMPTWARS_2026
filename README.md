@@ -53,8 +53,8 @@ The interface, detector, generated scenarios, and feedback support English, Hind
 - `server.mjs` — local Node backend (reuses validation and prompts from `worker.js`).
 - `worker.js` — self-contained Cloudflare backend (works via `wrangler deploy` or direct Cloudflare Dashboard copy-paste).
 - `service-worker.js` — caches the public page shell with network-first updates; never caches API responses.
-- `test/guardrails.test.mjs` — unit tests for redaction, turn validation, and prompt formatting (`npm test`).
+- `test/guardrails.test.mjs` — unit tests for redaction, turn validation, prompt formatting, voice/photo validation and transcription privacy (`npm test`).
 - `ScamSathi-share.svg` — link-preview graphic.
 - `wrangler.jsonc` — Worker model, CORS, secret requirement, and rate-limit binding.
-- `.github/workflows/pages.yml` — publishes the static front end.
+- `.github/workflows/pages.yml` — runs the automated tests before publishing the static front end to GitHub Pages.
 - `.env.example` — local configuration template only.
