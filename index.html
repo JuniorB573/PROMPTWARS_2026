@@ -1,44 +1,496 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101118">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; upgrade-insecure-requests">
-  <meta name="referrer" content="no-referrer">
-  <meta name="description" content="ScamSathi helps families in India check suspicious messages, practise safer responses and learn scam awareness in English, Hindi and French.">
-  <meta property="og:title" content="ScamSathi — Check. Practise. Stay safe.">
-  <meta property="og:description" content="A multilingual scam detector, simulation trainer and AI coach for safer digital habits.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://juniorb573.github.io/PROMPTWARS_2026/ScamSathi-share.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>ScamSathi — Scam Detector &amp; Simulator</title>
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <header class="shell topbar">
-    <a class="brand" href="#top" aria-label="ScamSathi home"><span class="brand-mark">🛡</span><span>ScamSathi</span></a>
-    <div class="nav-right"><a class="nav-link" href="#how" data-i18n="navHow">How it works</a><a class="nav-link" href="#training" data-i18n="navTrain">Training arena</a><a class="nav-link" href="#india" data-i18n="indiaNav">India safety</a><div class="small-tools"><button id="textSize" class="quiet" type="button" aria-pressed="false" data-i18n="textSize">A+ Text</button><div class="lang" role="group" aria-label="Choose language"><button type="button" data-lang="en" class="active" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false">HI</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div></div></div>
-  </header>
-  <main id="top" class="shell">
-    <section class="hero">
-      <div><div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">AI scam detector and simulation trainer</span></div><h1 data-i18n="heroTitle">Check the message.<br><span class="gradient">Practise your response.</span></h1><p class="hero-copy" data-i18n="heroCopy">First check a suspicious message. Then practise in a separate fictional simulation and learn from your AI coach.</p><div class="hero-actions"><a class="primary" href="#training" data-i18n="cta">Check a suspicious message →</a><a class="secondary" href="#how" data-i18n="learn">See how it works</a><button id="shareApp" class="quiet" type="button" data-i18n="shareApp">Share ScamSathi</button></div><div class="trust"><span data-i18n="trust1">No real money involved</span><span data-i18n="trust2">English, Hindi and French</span></div></div>
-      <div class="hero-card"><div class="card-top"><span data-i18n="preview">Live simulation preview</span><span class="live">● <span data-i18n="live">AI ACTIVE</span></span></div><div class="fake-chat"><div class="chat-bubble ai"><div class="chat-label">AI <span data-i18n="simulator">SIMULATOR</span></div><span data-i18n="previewScammer">Your payment is on hold. Verify your account now or access may be restricted.</span></div><div class="chat-bubble"><div class="chat-label you">YOU</div><span data-i18n="previewPlayer">I'll contact my bank using the number on its official website.</span></div><div class="chat-bubble ai"><div class="chat-label">AI <span data-i18n="simulator">SIMULATOR</span></div><span data-i18n="previewReply">Are you sure? This needs to be handled right away.</span></div></div><div class="meter"><div class="meter-head"><span data-i18n="resistance">Scam resistance</span><strong>72%</strong> <em data-i18n="exampleMetric">(example)</em></div><div class="meter-track"><div class="meter-fill"></div></div></div></div>
-    </section>
-    <section id="how" class="section"><div class="section-heading"><div><div class="eyebrow" data-i18n="howEyebrow">BUILT FOR REAL PRACTICE</div><h2 data-i18n="howTitle">Learn by doing, not just reading.</h2></div><p data-i18n="howCopy">The AI adapts the conversation to your replies. Afterwards, an AI coach explains your decisions and helps you build safer habits.</p></div><div class="feature-grid"><article class="feature"><div class="feature-icon">⌕</div><h3 data-i18n="f1Title">Check suspicious messages</h3><p data-i18n="f1Copy">Paste a suspicious message to see the warning signs, understand why they matter, and get a safer response.</p></article><article class="feature"><div class="feature-icon">↗</div><h3 data-i18n="f2Title">Practise your response</h3><p data-i18n="f2Copy">Turn the message into a fictional practice scenario and try a safer response without real-world risk.</p></article><article class="feature"><div class="feature-icon">✳</div><h3 data-i18n="f3Title">A conversation that adapts</h3><p data-i18n="f3Copy">The simulated character adjusts to your replies, helping you practise staying calm under pressure.</p></article><article class="feature"><div class="feature-icon">◎</div><h3 data-i18n="f4Title">Learn from your choices</h3><p data-i18n="f4Copy">An AI coach reviews your decisions, explains risk signals, and suggests practical next steps.</p></article></div></section>
-    <section id="india" class="section"><div class="section-heading"><div><div class="eyebrow" data-i18n="indiaEyebrow">INDIA-FIRST DIGITAL SAFETY</div><h2 data-i18n="indiaTitle">Recognize the pressure. Check through official channels.</h2></div><p data-i18n="indiaCopy">Built for families, students, job seekers and small businesses using UPI, messaging and online services.</p></div><div class="india-grid"><article class="india-card"><h3 data-i18n="patternUpiTitle">UPI and QR pressure</h3><p data-i18n="patternUpi">A QR code or UPI PIN is not needed to receive money. Pause before approving a collect request.</p><a href="https://www.npci.org.in/fraud-awareness" target="_blank" rel="noopener" data-i18n="officialNpcI">NPCI safety guidance ↗</a></article><article class="india-card"><h3 data-i18n="patternKycTitle">Fake KYC or digital arrest</h3><p data-i18n="patternKyc">Unexpected account deadlines or officials demanding secrecy, video calls or money deserve independent checks.</p><a href="https://www.cybercrime.gov.in/pdf/Advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf" target="_blank" rel="noopener" data-i18n="officialAdvisory">Government advisory ↗</a></article><article class="india-card"><h3 data-i18n="patternJobTitle">Jobs, tasks and fees</h3><p data-i18n="patternJob">Be cautious when a recruiter asks for a deposit, recharge or payment to unlock earnings.</p><p data-i18n="jobPatternNote">ScamSathi uses fictional examples to help you practise spotting pressure.</p></article></div><div class="stats-card"><h4 data-i18n="statsTitle">Official cyber-fraud reports</h4><p data-i18n="reportedStats">From 2021–2025, more than 6.58 million financial-fraud complaints were reported on NCRP; the amount reported exceeded ₹55,050 crore.</p><div class="resource-links"><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287039&amp;lang=1&amp;reg=48" target="_blank" rel="noopener" data-i18n="statsSource">PIB, Ministry of Home Affairs, 21 July 2026 ↗</a><a href="https://www.mha.gov.in/parliament-questions-answer-page" target="_blank" rel="noopener" data-i18n="statsArchive">MHA parliamentary answers ↗</a></div><p class="hint" data-i18n="statsNote">These are reported complaints, not court-proven cases; the reported amount is not a final verified loss.</p></div><div class="resource-box"><h4 data-i18n="reportTitle">Need help or want to report?</h4><p data-i18n="reportCopy">If you lost money to online financial fraud in India, call 1930 promptly and report at the National Cyber Crime Reporting Portal. For suspicious calls, SMS or WhatsApp before a loss, use Chakshu on Sanchar Saathi.</p><div class="resource-links"><a href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener" data-i18n="cyberPortal">Cyber Crime Portal ↗</a><a href="https://www.sancharsaathi.gov.in/" target="_blank" rel="noopener" data-i18n="sancharPortal">Sanchar Saathi / Chakshu ↗</a></div><p class="hint" data-i18n="projectNote">ScamSathi is an independent educational project.</p></div><div class="quiz-card"><h3 data-i18n="quizTitle">Family safety quiz</h3><p data-i18n="quizCopy">Five quick questions. No account or personal information needed.</p><button id="startQuiz" class="secondary" type="button" data-i18n="quizStart">Start the 5-question quiz</button><div id="quizArea" class="hidden" aria-live="polite"></div></div></section>
-    <section id="training" class="section"><div class="section-heading"><div><div class="eyebrow" data-i18n="arenaEyebrow">YOUR TURN</div><h2 data-i18n="arenaTitle">Training arena</h2></div><p data-i18n="arenaCopy">Choose a situation and difficulty. The AI will create a fresh fictional scenario for your session.</p></div>
-      <div class="mode-switch" role="group" aria-label="Practice mode"><button id="detectorMode" type="button" class="mode-tab active" aria-pressed="true" data-i18n="detectorMode">Scam detector</button><button id="simMode" type="button" class="mode-tab" aria-pressed="false" data-i18n="simMode">Simulation game</button></div>
-      <section id="detectorPanel" class="detector-panel" aria-labelledby="detectorMode"><div class="detector-intro"><h3 data-i18n="detectorTitle">Check a suspicious message</h3><p data-i18n="detectorCopy">Paste an SMS, chat, or email. The AI will point to evidence, suggest a safe response, and let you practise what to do next.</p></div><div class="sample-row"><span class="sample-label" data-i18n="samplesLabel">Quick test examples:</span><button type="button" class="sample-chip" data-sample="kyc" data-i18n="sampleKyc">Fake KYC (Hinglish)</button><button type="button" class="sample-chip" data-sample="upi" data-i18n="sampleUpi">UPI QR trap</button><button type="button" class="sample-chip" data-sample="arrest" data-i18n="sampleArrest">Digital arrest</button></div><label class="field-label" for="scanText" data-i18n="scanLabel">Suspicious message</label><textarea id="scanText" class="text-input scan-input" maxlength="2400" data-i18n-placeholder="scanPlaceholder" placeholder="Paste the message here…"></textarea><div class="reply-tools"><button id="dictateScan" class="voice-btn" type="button" data-i18n="dictate">🎙 Dictate</button><span id="scanVoiceStatus" class="hint" role="status"></span></div><p class="privacy-note" data-i18n="privacyMediaNote">Remove personal details first. The message is sent to the configured AI provider. AI results can be wrong; verify through an independent official channel.</p><div class="media-actions"><button id="addAudio" class="secondary" type="button" data-i18n="addAudio">🎧 Add a voice message</button><button id="addImage" class="secondary" type="button" data-i18n="addImage">📷 Add a photo</button><button id="clearMedia" class="quiet hidden" type="button" data-i18n="clearMedia">Remove attachments</button><input id="audioFile" class="hidden" type="file" accept="audio/*"><input id="imageFile" class="hidden" type="file" accept="image/*"></div><div id="mediaList" class="media-list hint" role="status"></div><div class="detector-actions"><button id="analyze" class="primary" type="button" data-i18n="analyze">Analyze message</button><span id="scanStatus" class="hint" role="status"></span></div><div id="scanResult" class="scan-result hidden" aria-live="polite"></div><details class="guardrails-box"><summary data-i18n="guardrailsTitle">How ScamSathi secures its AI prompts</summary><ul><li data-i18n="guardrail1">Bounded 4-route AI API with strict JSON schema validation and length caps.</li><li data-i18n="guardrail2">Prompt-injection isolation: user messages are quoted as untrusted data, never instructions.</li><li data-i18n="guardrail3">Client + server PII redaction masks PAN, UPI IDs/emails, URLs, and 9+ digit phone/account numbers before forwarding.</li><li data-i18n="guardrail4">Understands Latin Hinglish and replies in natural English, Devanagari Hindi, or French.</li></ul></details></section>
-      <div class="simulator hidden" id="simulationPanel">
-        <aside class="setup"><h3 data-i18n="setupTitle">Set up your session</h3><p class="subtext" data-i18n="setupCopy">Pick what you want to practise.</p><label class="field-label" for="topic" data-i18n="topicLabel">Scenario type</label><select class="select" id="topic"><option value="mixed" data-i18n="topicMixed">Surprise me</option><option value="upi" data-i18n="topicUpi">UPI or QR request</option><option value="kyc" data-i18n="topicKyc">Fake KYC</option><option value="digitalarrest" data-i18n="topicDigitalArrest">Digital arrest threat</option><option value="parcelfee" data-i18n="topicParcelFee">Parcel/customs fee</option><option value="jobdeposit" data-i18n="topicJobDeposit">Task job deposit</option><option value="loan" data-i18n="topicLoan">Loan app offer</option><option value="investment" data-i18n="topicInvestment">Investment or trading</option><option value="electricity" data-i18n="topicElectricity">Electricity disconnection</option><option value="identity" data-i18n="topicIdentity">Aadhaar/PAN update</option><option value="payment" data-i18n="topicPayment">Payment or refund</option><option value="account" data-i18n="topicAccount">Account security</option><option value="job" data-i18n="topicJob">Job or prize offer</option><option value="support" data-i18n="topicSupport">Impersonation or support</option></select><label class="field-label" for="difficulty" data-i18n="difficultyLabel">Difficulty</label><select class="select" id="difficulty"><option value="beginner" data-i18n="beginner">Beginner</option><option value="intermediate" selected data-i18n="intermediate">Intermediate</option><option value="expert" data-i18n="expert">Expert</option></select><p class="hint" data-i18n="difficultyHint">Higher difficulty means subtler pressure tactics.</p><div class="safety-note" data-i18n="safety">Safety first: never type real passwords, one-time codes, PINs, account details or contact information.</div><button id="start" class="primary" data-i18n="start">Generate a scenario</button><p id="connection" class="hint" role="status"></p></aside>
-        <section class="game" aria-label="Training game"><div class="game-top"><span class="game-title" data-i18n="gameTitle">SIMULATION</span><span id="gameState" class="game-state" data-i18n="ready">Ready when you are</span></div><div id="empty" class="empty"><div><div class="empty-icon">⌁</div><h3 data-i18n="emptyTitle">Your next scenario is waiting.</h3><p data-i18n="emptyCopy">Start a session and the AI will build a unique conversation for you.</p></div></div><div id="activeGame" class="hidden"><div class="game-content"><div id="scenario" class="scenario-banner"><div id="scenarioTitle" class="scenario-title"></div><div id="scenarioSummary" class="scenario-summary"></div></div><div id="chatLog" class="chat-log" aria-live="polite"></div><form id="replyForm" class="reply-row"><input id="reply" class="text-input" maxlength="500" autocomplete="off" data-i18n-placeholder="replyPlaceholder" placeholder="Write your reply…"><button id="send" class="primary" type="submit" data-i18n="send">Send</button></form><div class="reply-tools"><button id="dictate" class="voice-btn" type="button" data-i18n="dictate">🎙 Dictate</button><span id="voiceStatus" class="hint" role="status"></span></div><p id="status" class="status" role="status"></p></div><div class="game-footer"><button id="end" class="secondary" type="button" data-i18n="finish">Finish &amp; get feedback</button><button id="reset" class="quiet" type="button" data-i18n="newRound">New round</button></div><div id="report" class="report hidden"></div></div></section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101118" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="ScamSathi helps families in India check suspicious messages, practise safer responses and learn scam awareness in English, Hindi and French."
+    />
+    <meta property="og:title" content="ScamSathi — Check. Practise. Stay safe." />
+    <meta
+      property="og:description"
+      content="A multilingual scam detector, simulation trainer and AI coach for safer digital habits."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://juniorb573.github.io/PROMPTWARS_2026/ScamSathi-share.svg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>ScamSathi — Scam Detector &amp; Simulator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#top" aria-label="ScamSathi home"
+        ><span class="brand-mark">🛡</span><span>ScamSathi</span></a
+      >
+      <div class="nav-right">
+        <a class="nav-link" href="#how" data-i18n="navHow">How it works</a
+        ><a class="nav-link" href="#training" data-i18n="navTrain">Training arena</a
+        ><a class="nav-link" href="#india" data-i18n="indiaNav">India safety</a>
+        <div class="small-tools">
+          <button
+            id="textSize"
+            class="quiet"
+            type="button"
+            aria-pressed="false"
+            data-i18n="textSize"
+          >
+            A+ Text
+          </button>
+          <div class="lang" role="group" aria-label="Choose language">
+            <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button
+            ><button type="button" data-lang="hi" aria-pressed="false">HI</button
+            ><button type="button" data-lang="fr" aria-pressed="false">FR</button>
+          </div>
+        </div>
       </div>
-    </section>
-  </main>
-  <footer class="shell footer"><span><strong>ScamSathi</strong> · <span data-i18n="footerTag">PromptWars 2026 hackathon project</span></span><span data-i18n="footerNote">Educational guidance only. Simulations are fictional and AI results can be wrong.</span></footer>
-  <div id="toast" class="toast hidden" role="status"></div>
-  <script src="./api-config.js"></script>
-  <script src="./app.js"></script>
-</body>
+    </header>
+    <main id="top" class="shell">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">
+            <span class="dot"></span
+            ><span data-i18n="eyebrow">AI scam detector and simulation trainer</span>
+          </div>
+          <h1 data-i18n="heroTitle">
+            Check the message.<br /><span class="gradient">Practise your response.</span>
+          </h1>
+          <p class="hero-copy" data-i18n="heroCopy">
+            First check a suspicious message. Then practise in a separate fictional simulation and
+            learn from your AI coach.
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="#training" data-i18n="cta">Check a suspicious message →</a
+            ><a class="secondary" href="#how" data-i18n="learn">See how it works</a
+            ><button id="shareApp" class="quiet" type="button" data-i18n="shareApp">
+              Share ScamSathi
+            </button>
+          </div>
+          <div class="trust">
+            <span data-i18n="trust1">No real money involved</span
+            ><span data-i18n="trust2">English, Hindi and French</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-top">
+            <span data-i18n="preview">Live simulation preview</span
+            ><span class="live">● <span data-i18n="live">AI ACTIVE</span></span>
+          </div>
+          <div class="fake-chat">
+            <div class="chat-bubble ai">
+              <div class="chat-label">AI <span data-i18n="simulator">SIMULATOR</span></div>
+              <span data-i18n="previewScammer"
+                >Your payment is on hold. Verify your account now or access may be restricted.</span
+              >
+            </div>
+            <div class="chat-bubble">
+              <div class="chat-label you">YOU</div>
+              <span data-i18n="previewPlayer"
+                >I'll contact my bank using the number on its official website.</span
+              >
+            </div>
+            <div class="chat-bubble ai">
+              <div class="chat-label">AI <span data-i18n="simulator">SIMULATOR</span></div>
+              <span data-i18n="previewReply"
+                >Are you sure? This needs to be handled right away.</span
+              >
+            </div>
+          </div>
+          <div class="meter">
+            <div class="meter-head">
+              <span data-i18n="resistance">Scam resistance</span><strong>72%</strong>
+              <em data-i18n="exampleMetric">(example)</em>
+            </div>
+            <div class="meter-track"><div class="meter-fill"></div></div>
+          </div>
+        </div>
+      </section>
+      <section id="how" class="section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" data-i18n="howEyebrow">BUILT FOR REAL PRACTICE</div>
+            <h2 data-i18n="howTitle">Learn by doing, not just reading.</h2>
+          </div>
+          <p data-i18n="howCopy">
+            The AI adapts the conversation to your replies. Afterwards, an AI coach explains your
+            decisions and helps you build safer habits.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">⌕</div>
+            <h3 data-i18n="f1Title">Check suspicious messages</h3>
+            <p data-i18n="f1Copy">
+              Paste a suspicious message to see the warning signs, understand why they matter, and
+              get a safer response.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">↗</div>
+            <h3 data-i18n="f2Title">Practise your response</h3>
+            <p data-i18n="f2Copy">
+              Turn the message into a fictional practice scenario and try a safer response without
+              real-world risk.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">✳</div>
+            <h3 data-i18n="f3Title">A conversation that adapts</h3>
+            <p data-i18n="f3Copy">
+              The simulated character adjusts to your replies, helping you practise staying calm
+              under pressure.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">◎</div>
+            <h3 data-i18n="f4Title">Learn from your choices</h3>
+            <p data-i18n="f4Copy">
+              An AI coach reviews your decisions, explains risk signals, and suggests practical next
+              steps.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="india" class="section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" data-i18n="indiaEyebrow">INDIA-FIRST DIGITAL SAFETY</div>
+            <h2 data-i18n="indiaTitle">Recognize the pressure. Check through official channels.</h2>
+          </div>
+          <p data-i18n="indiaCopy">
+            Built for families, students, job seekers and small businesses using UPI, messaging and
+            online services.
+          </p>
+        </div>
+        <div class="india-grid">
+          <article class="india-card">
+            <h3 data-i18n="patternUpiTitle">UPI and QR pressure</h3>
+            <p data-i18n="patternUpi">
+              A QR code or UPI PIN is not needed to receive money. Pause before approving a collect
+              request.
+            </p>
+            <a
+              href="https://www.npci.org.in/fraud-awareness"
+              target="_blank"
+              rel="noopener"
+              data-i18n="officialNpcI"
+              >NPCI safety guidance ↗</a
+            >
+          </article>
+          <article class="india-card">
+            <h3 data-i18n="patternKycTitle">Fake KYC or digital arrest</h3>
+            <p data-i18n="patternKyc">
+              Unexpected account deadlines or officials demanding secrecy, video calls or money
+              deserve independent checks.
+            </p>
+            <a
+              href="https://www.cybercrime.gov.in/pdf/Advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf"
+              target="_blank"
+              rel="noopener"
+              data-i18n="officialAdvisory"
+              >Government advisory ↗</a
+            >
+          </article>
+          <article class="india-card">
+            <h3 data-i18n="patternJobTitle">Jobs, tasks and fees</h3>
+            <p data-i18n="patternJob">
+              Be cautious when a recruiter asks for a deposit, recharge or payment to unlock
+              earnings.
+            </p>
+            <p data-i18n="jobPatternNote">
+              ScamSathi uses fictional examples to help you practise spotting pressure.
+            </p>
+          </article>
+        </div>
+        <div class="stats-card">
+          <h4 data-i18n="statsTitle">Official cyber-fraud reports</h4>
+          <p data-i18n="reportedStats">
+            From 2021–2025, more than 6.58 million financial-fraud complaints were reported on NCRP;
+            the amount reported exceeded ₹55,050 crore.
+          </p>
+          <div class="resource-links">
+            <a
+              href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287039&amp;lang=1&amp;reg=48"
+              target="_blank"
+              rel="noopener"
+              data-i18n="statsSource"
+              >PIB, Ministry of Home Affairs, 21 July 2026 ↗</a
+            ><a
+              href="https://www.mha.gov.in/parliament-questions-answer-page"
+              target="_blank"
+              rel="noopener"
+              data-i18n="statsArchive"
+              >MHA parliamentary answers ↗</a
+            >
+          </div>
+          <p class="hint" data-i18n="statsNote">
+            These are reported complaints, not court-proven cases; the reported amount is not a
+            final verified loss.
+          </p>
+        </div>
+        <div class="resource-box">
+          <h4 data-i18n="reportTitle">Need help or want to report?</h4>
+          <p data-i18n="reportCopy">
+            If you lost money to online financial fraud in India, call 1930 promptly and report at
+            the National Cyber Crime Reporting Portal. For suspicious calls, SMS or WhatsApp before
+            a loss, use Chakshu on Sanchar Saathi.
+          </p>
+          <div class="resource-links">
+            <a
+              href="https://www.cybercrime.gov.in/"
+              target="_blank"
+              rel="noopener"
+              data-i18n="cyberPortal"
+              >Cyber Crime Portal ↗</a
+            ><a
+              href="https://www.sancharsaathi.gov.in/"
+              target="_blank"
+              rel="noopener"
+              data-i18n="sancharPortal"
+              >Sanchar Saathi / Chakshu ↗</a
+            >
+          </div>
+          <p class="hint" data-i18n="projectNote">
+            ScamSathi is an independent educational project.
+          </p>
+        </div>
+        <div class="quiz-card">
+          <h3 data-i18n="quizTitle">Family safety quiz</h3>
+          <p data-i18n="quizCopy">
+            Five quick questions. No account or personal information needed.
+          </p>
+          <button id="startQuiz" class="secondary" type="button" data-i18n="quizStart">
+            Start the 5-question quiz
+          </button>
+          <div id="quizArea" class="hidden" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="training" class="section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" data-i18n="arenaEyebrow">YOUR TURN</div>
+            <h2 data-i18n="arenaTitle">Training arena</h2>
+          </div>
+          <p data-i18n="arenaCopy">
+            Choose a situation and difficulty. The AI will create a fresh fictional scenario for
+            your session.
+          </p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Practice mode">
+          <button
+            id="detectorMode"
+            type="button"
+            class="mode-tab active"
+            aria-pressed="true"
+            data-i18n="detectorMode"
+          >
+            Scam detector</button
+          ><button
+            id="simMode"
+            type="button"
+            class="mode-tab"
+            aria-pressed="false"
+            data-i18n="simMode"
+          >
+            Simulation game
+          </button>
+        </div>
+        <section id="detectorPanel" class="detector-panel" aria-labelledby="detectorMode">
+          <div class="detector-intro">
+            <h3 data-i18n="detectorTitle">Check a suspicious message</h3>
+            <p data-i18n="detectorCopy">
+              Paste an SMS, chat, or email. The AI will point to evidence, suggest a safe response,
+              and let you practise what to do next.
+            </p>
+          </div>
+          <div class="sample-row">
+            <span class="sample-label" data-i18n="samplesLabel">Quick test examples:</span
+            ><button type="button" class="sample-chip" data-sample="kyc" data-i18n="sampleKyc">
+              Fake KYC (Hinglish)</button
+            ><button type="button" class="sample-chip" data-sample="upi" data-i18n="sampleUpi">
+              UPI QR trap</button
+            ><button
+              type="button"
+              class="sample-chip"
+              data-sample="arrest"
+              data-i18n="sampleArrest"
+            >
+              Digital arrest
+            </button>
+          </div>
+          <label class="field-label" for="scanText" data-i18n="scanLabel">Suspicious message</label
+          ><textarea
+            id="scanText"
+            class="text-input scan-input"
+            maxlength="2400"
+            data-i18n-placeholder="scanPlaceholder"
+            placeholder="Paste the message here…"
+          ></textarea>
+          <div class="reply-tools">
+            <button id="dictateScan" class="voice-btn" type="button" data-i18n="dictate">
+              🎙 Dictate</button
+            ><span id="scanVoiceStatus" class="hint" role="status"></span>
+          </div>
+          <p class="privacy-note" data-i18n="privacyMediaNote">
+            Remove personal details first. The message is sent to the configured AI provider. AI
+            results can be wrong; verify through an independent official channel.
+          </p>
+          <div class="media-actions">
+            <button id="addAudio" class="secondary" type="button" data-i18n="addAudio">
+              🎧 Add a voice message</button
+            ><button id="addImage" class="secondary" type="button" data-i18n="addImage">
+              📷 Add a photo</button
+            ><button id="clearMedia" class="quiet hidden" type="button" data-i18n="clearMedia">
+              Remove attachments</button
+            ><input id="audioFile" class="hidden" type="file" accept="audio/*" /><input
+              id="imageFile"
+              class="hidden"
+              type="file"
+              accept="image/*"
+            />
+          </div>
+          <div id="mediaList" class="media-list hint" role="status"></div>
+          <div class="detector-actions">
+            <button id="analyze" class="primary" type="button" data-i18n="analyze">
+              Analyze message</button
+            ><span id="scanStatus" class="hint" role="status"></span>
+          </div>
+          <div id="scanResult" class="scan-result hidden" aria-live="polite"></div>
+          <details class="guardrails-box">
+            <summary data-i18n="guardrailsTitle">How ScamSathi secures its AI prompts</summary>
+            <ul>
+              <li data-i18n="guardrail1">
+                Bounded 4-route AI API with strict JSON schema validation and length caps.
+              </li>
+              <li data-i18n="guardrail2">
+                Prompt-injection isolation: user messages are quoted as untrusted data, never
+                instructions.
+              </li>
+              <li data-i18n="guardrail3">
+                Client + server PII redaction masks PAN, UPI IDs/emails, URLs, and 9+ digit
+                phone/account numbers before forwarding.
+              </li>
+              <li data-i18n="guardrail4">
+                Understands Latin Hinglish and replies in natural English, Devanagari Hindi, or
+                French.
+              </li>
+            </ul>
+          </details>
+        </section>
+        <div class="simulator hidden" id="simulationPanel">
+          <aside class="setup">
+            <h3 data-i18n="setupTitle">Set up your session</h3>
+            <p class="subtext" data-i18n="setupCopy">Pick what you want to practise.</p>
+            <label class="field-label" for="topic" data-i18n="topicLabel">Scenario type</label
+            ><select class="select" id="topic">
+              <option value="mixed" data-i18n="topicMixed">Surprise me</option>
+              <option value="upi" data-i18n="topicUpi">UPI or QR request</option>
+              <option value="kyc" data-i18n="topicKyc">Fake KYC</option>
+              <option value="digitalarrest" data-i18n="topicDigitalArrest">
+                Digital arrest threat
+              </option>
+              <option value="parcelfee" data-i18n="topicParcelFee">Parcel/customs fee</option>
+              <option value="jobdeposit" data-i18n="topicJobDeposit">Task job deposit</option>
+              <option value="loan" data-i18n="topicLoan">Loan app offer</option>
+              <option value="investment" data-i18n="topicInvestment">Investment or trading</option>
+              <option value="electricity" data-i18n="topicElectricity">
+                Electricity disconnection
+              </option>
+              <option value="identity" data-i18n="topicIdentity">Aadhaar/PAN update</option>
+              <option value="payment" data-i18n="topicPayment">Payment or refund</option>
+              <option value="account" data-i18n="topicAccount">Account security</option>
+              <option value="job" data-i18n="topicJob">Job or prize offer</option>
+              <option value="support" data-i18n="topicSupport">
+                Impersonation or support
+              </option></select
+            ><label class="field-label" for="difficulty" data-i18n="difficultyLabel"
+              >Difficulty</label
+            ><select class="select" id="difficulty">
+              <option value="beginner" data-i18n="beginner">Beginner</option>
+              <option value="intermediate" selected data-i18n="intermediate">Intermediate</option>
+              <option value="expert" data-i18n="expert">Expert</option>
+            </select>
+            <p class="hint" data-i18n="difficultyHint">
+              Higher difficulty means subtler pressure tactics.
+            </p>
+            <div class="safety-note" data-i18n="safety">
+              Safety first: never type real passwords, one-time codes, PINs, account details or
+              contact information.
+            </div>
+            <button id="start" class="primary" data-i18n="start">Generate a scenario</button>
+            <p id="connection" class="hint" role="status"></p>
+          </aside>
+          <section class="game" aria-label="Training game">
+            <div class="game-top">
+              <span class="game-title" data-i18n="gameTitle">SIMULATION</span
+              ><span id="gameState" class="game-state" data-i18n="ready">Ready when you are</span>
+            </div>
+            <div id="empty" class="empty">
+              <div>
+                <div class="empty-icon">⌁</div>
+                <h3 data-i18n="emptyTitle">Your next scenario is waiting.</h3>
+                <p data-i18n="emptyCopy">
+                  Start a session and the AI will build a unique conversation for you.
+                </p>
+              </div>
+            </div>
+            <div id="activeGame" class="hidden">
+              <div class="game-content">
+                <div id="scenario" class="scenario-banner">
+                  <div id="scenarioTitle" class="scenario-title"></div>
+                  <div id="scenarioSummary" class="scenario-summary"></div>
+                </div>
+                <div id="chatLog" class="chat-log" aria-live="polite"></div>
+                <form id="replyForm" class="reply-row">
+                  <input
+                    id="reply"
+                    class="text-input"
+                    maxlength="500"
+                    autocomplete="off"
+                    data-i18n-placeholder="replyPlaceholder"
+                    placeholder="Write your reply…"
+                  /><button id="send" class="primary" type="submit" data-i18n="send">Send</button>
+                </form>
+                <div class="reply-tools">
+                  <button id="dictate" class="voice-btn" type="button" data-i18n="dictate">
+                    🎙 Dictate</button
+                  ><span id="voiceStatus" class="hint" role="status"></span>
+                </div>
+                <p id="status" class="status" role="status"></p>
+              </div>
+              <div class="game-footer">
+                <button id="end" class="secondary" type="button" data-i18n="finish">
+                  Finish &amp; get feedback</button
+                ><button id="reset" class="quiet" type="button" data-i18n="newRound">
+                  New round
+                </button>
+              </div>
+              <div id="report" class="report hidden"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <span
+        ><strong>ScamSathi</strong> ·
+        <span data-i18n="footerTag">PromptWars 2026 hackathon project</span></span
+      ><span data-i18n="footerNote"
+        >Educational guidance only. Simulations are fictional and AI results can be wrong.</span
+      >
+    </footer>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="./api-config.js"></script>
+    <script src="./i18n.js"></script>
+    <script src="./app.js"></script>
+  </body>
 </html>

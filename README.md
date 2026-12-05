@@ -10,11 +10,20 @@ ScamSathi is an English, Hindi and French anti-scam learning app for India. It h
 
 ## Local run
 
-1. Copy `.env.example` to `.env`.
+1. Run `npm install`, then copy `.env.example` to `.env`.
 2. Put your Gemini API key in `OPENAI_API_KEY` (this is the variable name used by the existing Node server). Keep the key private.
 3. Run `npm start`, then open `http://localhost:3000`.
 
 The local server defaults to Gemini 3.5 Flash-Lite and the Gemini OpenAI-compatible endpoint. You can change the model and endpoint in `.env`.
+
+## Code quality
+
+Run `npm install` once to get the development tools, then:
+
+- `npm run lint` — ESLint (recommended rules plus `eqeqeq`, `prefer-const`, `no-var`, `curly`).
+- `npm run format` / `npm run format:check` — Prettier formatting.
+- `npm test` — automated tests.
+- `npm run verify` — syntax check, lint, formatting check and tests together, as in CI.
 
 ## Publish the interface on GitHub Pages
 
@@ -52,13 +61,15 @@ The interface, detector, generated scenarios, and feedback support English, Hind
 
 - `index.html` — responsive page structure, quick test examples, and prompt guardrails summary.
 - `styles.css` — responsive, reduced-motion-aware interface styling.
+- `i18n.js` — localized interface strings, sample messages and quiz questions (English, Hindi, French); loaded before `app.js`.
 - `app.js` — client-side language, detector, simulation, voice, sharing, and quiz behavior.
 - `api-config.js` — public Worker URL setting; never put secrets here.
-- `server.mjs` — local Node backend (reuses validation and prompts from `worker.js`).
+- `server.mjs` — local Node backend; serves the allowlisted static files and reuses validation, prompts and provider helpers from `worker.js`.
 - `worker.js` — self-contained Cloudflare backend (works via `wrangler deploy` or direct Cloudflare Dashboard copy-paste).
 - `service-worker.js` — caches the public page shell with network-first updates; never caches API responses.
 - `test/` — automated tests for AI input/output guardrails, voice/photo validation, transcription privacy, and frontend IDs/internal links (`npm test`). Run `npm run check` to verify JavaScript syntax.
 - `ScamSathi-share.svg` — link-preview graphic.
 - `wrangler.jsonc` — Worker model, CORS, secret requirement, and rate-limit binding.
-- `.github/workflows/pages.yml` — checks JavaScript syntax and runs the automated tests before publishing the static front end to GitHub Pages.
+- `.github/workflows/pages.yml` — checks JavaScript syntax, lint and formatting, and runs the automated tests before publishing the static front end to GitHub Pages.
+- `eslint.config.js`, `.prettierrc.json`, `.editorconfig` — code-quality and formatting rules.
 - `.env.example` — local configuration template only.
