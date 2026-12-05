@@ -42,19 +42,23 @@ The app exposes no general chat endpoint. The backend accepts only four operatio
 
 Requests are length-limited. PAN-like identifiers, UPI IDs/email addresses, links and long number patterns in text are redacted before forwarding; AI output is schema-checked and capped. Images and voice recordings cannot be automatically redacted before provider analysis, so ask users to crop, mask or omit private details in those files. Uploaded media is sent directly for the current analysis and is not stored by this app. This is still an educational prototype, not a verified fraud classifier. Ask users to verify claims through an independently found official channel.
 
+The static page also uses a restrictive Content Security Policy, blocks object embeds, limits outbound API connections to the configured Cloudflare Workers domain, and suppresses referrer details. JavaScript and CSS are served as separate same-origin assets.
+
 ## Voice and languages
 
 The interface, detector, generated scenarios, and feedback support English, Hindi and French. Hindi uses Devanagari output and Hindi/Hinglish understanding. The detector accepts audio uploads and asks Gemini to transcribe speech in French, English, Hindi or Hinglish before assessing it; it also accepts JPG, PNG and WebP photos for visible-text analysis. It can keep a text note, one audio file and one photo together for clarifications. Browser dictation fills both the suspicious-message field and simulation reply when supported; read-aloud controls cover each simulated character message, detector analysis and coach report. Voice availability depends on the browser and installed voices. India-specific examples cover UPI/QR pressure, fake KYC, digital-arrest impersonation and task-job deposits. The help links point to official reporting resources. A five-question family quiz, larger-text control, share button and cached static safety page work without an AI key; AI features still require a network connection and configured Worker.
 
 ## Project files
 
-- `index.html` — responsive interface, quick test examples, prompt guardrails summary, and client logic.
+- `index.html` — responsive page structure, quick test examples, and prompt guardrails summary.
+- `styles.css` — responsive, reduced-motion-aware interface styling.
+- `app.js` — client-side language, detector, simulation, voice, sharing, and quiz behavior.
 - `api-config.js` — public Worker URL setting; never put secrets here.
 - `server.mjs` — local Node backend (reuses validation and prompts from `worker.js`).
 - `worker.js` — self-contained Cloudflare backend (works via `wrangler deploy` or direct Cloudflare Dashboard copy-paste).
 - `service-worker.js` — caches the public page shell with network-first updates; never caches API responses.
-- `test/` — automated tests for AI input/output guardrails, voice/photo validation, transcription privacy, and frontend IDs/internal links (`npm test`).
+- `test/` — automated tests for AI input/output guardrails, voice/photo validation, transcription privacy, and frontend IDs/internal links (`npm test`). Run `npm run check` to verify JavaScript syntax.
 - `ScamSathi-share.svg` — link-preview graphic.
 - `wrangler.jsonc` — Worker model, CORS, secret requirement, and rate-limit binding.
-- `.github/workflows/pages.yml` — runs the automated tests before publishing the static front end to GitHub Pages.
+- `.github/workflows/pages.yml` — checks JavaScript syntax and runs the automated tests before publishing the static front end to GitHub Pages.
 - `.env.example` — local configuration template only.
